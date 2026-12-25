@@ -21,16 +21,13 @@ jobs:
       matrix:
         os: [ubuntu-latest]
         python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
-        # every Python on one OS; other OSes only at the oldest and newest Python, since
-        # what differs by OS doesn't depend on the version (and macOS runners are few)
+        # every Python on Ubuntu; Windows only at the oldest and newest Python, since what
+        # differs by OS doesn't depend on the version. No macOS: jobs there can fail without
+        # running because GitHub has no runner free
         include:
           # setup-python has no Python 3.9 for Ubuntu 26.04, which ubuntu-latest now is
           - os: ubuntu-24.04
             python: "3.9"
-          - os: macos-latest
-            python: "3.9"
-          - os: macos-latest
-            python: "3.14"
           - os: windows-latest
             python: "3.9"
           - os: windows-latest
